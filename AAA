@@ -1,69 +1,218 @@
+# BEGIN iThemes Security - Ne modifiez pas ou ne supprimez pas cette ligne
+# iThemes Security Config Details: 2
+	# Blocage d’adresses IP - Solid Security > Réglages > Comptes bloqués
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.100$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.100$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.100$" DenyAccess
 
-# BEGIN All In One WP Security
-#AIOWPS_BASIC_HTACCESS_RULES_START
-<Files .htaccess>
-<IfModule mod_authz_core.c>
-Require all denied
-</IfModule>
-<IfModule !mod_authz_core.c>
-Order deny,allow
-Deny from all
-</IfModule>
-</Files>
-ServerSignature Off
-LimitRequestBody 10485760
-<Files wp-config.php>
-<IfModule mod_authz_core.c>
-Require all denied
-</IfModule>
-<IfModule !mod_authz_core.c>
-Order deny,allow
-Deny from all
-</IfModule>
-</Files>
-#AIOWPS_BASIC_HTACCESS_RULES_END
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.99$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.99$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.99$" DenyAccess
 
-#AIOWPS_DEBUG_LOG_BLOCK_HTACCESS_RULES_START
-<Files debug.log>
-<IfModule mod_authz_core.c>
-Require all denied
-</IfModule>
-<IfModule !mod_authz_core.c>
-Order deny,allow
-Deny from all
-</IfModule>
-</Files>
-#AIOWPS_DEBUG_LOG_BLOCK_HTACCESS_RULES_END
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.102$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.102$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.102$" DenyAccess
 
-#AIOWPS_DISABLE_INDEX_VIEWS_START
-Options -Indexes
-#AIOWPS_DISABLE_INDEX_VIEWS_END
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.101$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.101$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.101$" DenyAccess
 
-#AIOWPS_PREVENT_IMAGE_HOTLINKS_START
-<IfModule mod_rewrite.c>
-RewriteEngine On
-RewriteCond %{HTTP_REFERER} !^$
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteCond %{REQUEST_FILENAME} \.(gif|jpe?g?|png)$ [NC]
-RewriteCond %{HTTP_REFERER} !^http(s)?://tiwafashionhouse\.com\.ng [NC]
-RewriteRule \.(gif|jpe?g?|png)$ - [F,NC,L]
-</IfModule>
-#AIOWPS_PREVENT_IMAGE_HOTLINKS_END
-# END All In One WP Security
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.109$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.109$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.109$" DenyAccess
 
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.108$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.108$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.108$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.104$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.104$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.104$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.103$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.103$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.103$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.97$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.97$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.97$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.107$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.107$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.107$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.106$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.106$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.106$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.105$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.105$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.105$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.98$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.98$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.98$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^185\.119\.81\.96$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^185\.119\.81\.96$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^185\.119\.81\.96$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^5\.188\.62\.140$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^5\.188\.62\.140$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^5\.188\.62\.140$" DenyAccess
+
+	<IfModule mod_authz_core.c>
+		<RequireAll>
+			Require all granted
+			Require not env DenyAccess
+			Require not ip 185.119.81.100
+			Require not ip 185.119.81.99
+			Require not ip 185.119.81.102
+			Require not ip 185.119.81.101
+			Require not ip 185.119.81.109
+			Require not ip 185.119.81.108
+			Require not ip 185.119.81.104
+			Require not ip 185.119.81.103
+			Require not ip 185.119.81.97
+			Require not ip 185.119.81.107
+			Require not ip 185.119.81.106
+			Require not ip 185.119.81.105
+			Require not ip 185.119.81.98
+			Require not ip 185.119.81.96
+			Require not ip 5.188.62.140
+		</RequireAll>
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Allow from all
+		Deny from env=DenyAccess
+		Deny from 185.119.81.100
+		Deny from 185.119.81.99
+		Deny from 185.119.81.102
+		Deny from 185.119.81.101
+		Deny from 185.119.81.109
+		Deny from 185.119.81.108
+		Deny from 185.119.81.104
+		Deny from 185.119.81.103
+		Deny from 185.119.81.97
+		Deny from 185.119.81.107
+		Deny from 185.119.81.106
+		Deny from 185.119.81.105
+		Deny from 185.119.81.98
+		Deny from 185.119.81.96
+		Deny from 5.188.62.140
+	</IfModule>
+
+	# Protéger les fichiers système - Solid Security > Réglages > Ajustements système > Fichiers système
+	<files .htaccess>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+	<files readme.html>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+	<files readme.txt>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+	<files wp-config.php>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+
+	# Désactiver l’exploration des répertoires - Solid Security > Réglages > Ajustements système > Exploration des répertoires
+	Options -Indexes
+
+	<IfModule mod_rewrite.c>
+		RewriteEngine On
+
+		# Protéger les fichiers système - Solid Security > Réglages > Ajustements système > Fichiers système
+		RewriteRule ^wp-admin/install\.php$ - [F]
+		RewriteRule ^wp-admin/includes/ - [F]
+		RewriteRule !^wp-includes/ - [S=3]
+		RewriteRule ^wp-includes/[^/]+\.php$ - [F]
+		RewriteRule ^wp-includes/js/tinymce/langs/.+\.php - [F]
+		RewriteRule ^wp-includes/theme-compat/ - [F]
+		RewriteCond %{REQUEST_FILENAME} -f
+		RewriteRule (^|.*/)\.(git|svn)/.* - [F]
+
+		# Désactiver PHP dans le répertoire « Uploads » - Solid Security > Réglages > Ajustements système > PHP dans Uploads
+		RewriteRule ^contenu/uploads/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
+
+		# Désactivez PHP dans les extensions - iThemes Security > Réglages > Ajustements système > PHP dans les extensions
+		RewriteRule ^contenu/plugins/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
+
+		# Désactivez PHP dans les thèmes - iThemes Security > Réglages > Ajustements système > PHP dans les thèmes
+		RewriteRule ^contenu/themes/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
+	</IfModule>
+
+	# Désactiver XML-RPC - Solid Security > Réglages > Ajustements WordPress > XML-RPC
+	<files xmlrpc.php>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+# END iThemes Security - Ne modifiez pas ou ne supprimez pas cette ligne
 
 # BEGIN WP Rocket
+# Use UTF-8 encoding for anything served text/plain or text/html
 AddDefaultCharset UTF-8
-
+# Force UTF-8 for a number of file formats
 <IfModule mod_mime.c>
 AddCharset UTF-8 .atom .css .js .json .rss .vtt .xml
 </IfModule>
 
+# FileETag None is not enough for every server.
 <IfModule mod_headers.c>
 Header unset ETag
 </IfModule>
 
+# Since we’re sending far-future expires, we don’t need ETags for static content.
+# developer.yahoo.com/performance/rules.html#etags
 FileETag None
+
+# Send CORS headers if browsers request them; enabled by default for images.
+<IfModule mod_setenvif.c>
+<IfModule mod_headers.c>
+# mod_headers, y u no match by Content-Type?!
+<FilesMatch "\.(avifs?|cur|gif|png|jpe?g|svgz?|ico|webp)$">
+SetEnvIf Origin ":" IS_CORS
+Header set Access-Control-Allow-Origin "*" env=IS_CORS
+</FilesMatch>
+</IfModule>
+</IfModule>
+
+# Allow access to web fonts from all domains.
+<FilesMatch "\.(eot|otf|tt[cf]|woff2?)$">
+<IfModule mod_headers.c>
+Header set Access-Control-Allow-Origin "*"
+</IfModule>
+</FilesMatch>
 
 <IfModule mod_alias.c>
 <FilesMatch "\.(html|htm|rtf|rtx|txt|xsd|xsl|xml)$">
@@ -84,79 +233,104 @@ Header append Cache-Control "public"
 </IfModule>
 
 <IfModule mod_mime.c>
-AddType image/avif avif
-AddType image/avif-sequence avifs
+	AddType image/avif                                  avif
+    AddType image/avif-sequence                         avifs
 </IfModule>
-
+# Expires headers (for better cache control)
 <IfModule mod_expires.c>
-ExpiresActive on
-ExpiresDefault "access plus 1 month"
-ExpiresByType text/cache-manifest "access plus 0 seconds"
-ExpiresByType text/html "access plus 0 seconds"
-ExpiresByType text/xml "access plus 0 seconds"
-ExpiresByType application/xml "access plus 0 seconds"
-ExpiresByType application/json "access plus 0 seconds"
-ExpiresByType application/rss+xml "access plus 1 hour"
-ExpiresByType application/atom+xml "access plus 1 hour"
-ExpiresByType image/x-icon "access plus 1 week"
-ExpiresByType image/gif "access plus 4 months"
-ExpiresByType image/png "access plus 4 months"
-ExpiresByType image/jpeg "access plus 4 months"
-ExpiresByType image/webp "access plus 4 months"
-ExpiresByType video/ogg "access plus 4 months"
-ExpiresByType audio/ogg "access plus 4 months"
-ExpiresByType video/mp4 "access plus 4 months"
-ExpiresByType video/webm "access plus 4 months"
-ExpiresByType image/avif "access plus 4 months"
-ExpiresByType image/avif-sequence "access plus 4 months"
-ExpiresByType text/x-component "access plus 1 month"
-ExpiresByType font/ttf "access plus 4 months"
-ExpiresByType font/otf "access plus 4 months"
-ExpiresByType font/woff "access plus 4 months"
-ExpiresByType font/woff2 "access plus 4 months"
-ExpiresByType image/svg+xml "access plus 4 months"
-ExpiresByType application/vnd.ms-fontobject "access plus 1 month"
-ExpiresByType text/css "access plus 1 year"
-ExpiresByType application/javascript "access plus 1 year"
+	ExpiresActive on
+	ExpiresDefault                              "access plus 1 month"
+	# cache.appcache needs re-requests in FF 3.6 (thanks Remy ~Introducing HTML5)
+	ExpiresByType text/cache-manifest           "access plus 0 seconds"
+	# Your document html
+	ExpiresByType text/html                     "access plus 0 seconds"
+	# Data
+	ExpiresByType text/xml                      "access plus 0 seconds"
+	ExpiresByType application/xml               "access plus 0 seconds"
+	ExpiresByType application/json              "access plus 0 seconds"
+	# Feed
+	ExpiresByType application/rss+xml           "access plus 1 hour"
+	ExpiresByType application/atom+xml          "access plus 1 hour"
+	# Favicon (cannot be renamed)
+	ExpiresByType image/x-icon                  "access plus 1 week"
+	# Media: images, video, audio
+	ExpiresByType image/gif                     "access plus 4 months"
+	ExpiresByType image/png                     "access plus 4 months"
+	ExpiresByType image/jpeg                    "access plus 4 months"
+	ExpiresByType image/webp                    "access plus 4 months"
+	ExpiresByType video/ogg                     "access plus 4 months"
+	ExpiresByType audio/ogg                     "access plus 4 months"
+	ExpiresByType video/mp4                     "access plus 4 months"
+	ExpiresByType video/webm                    "access plus 4 months"
+	ExpiresByType image/avif                    "access plus 4 months"
+	ExpiresByType image/avif-sequence           "access plus 4 months"
+	# HTC files  (css3pie)
+	ExpiresByType text/x-component              "access plus 1 month"
+	# Webfonts
+	ExpiresByType font/ttf                      "access plus 4 months"
+	ExpiresByType font/otf                      "access plus 4 months"
+	ExpiresByType font/woff                     "access plus 4 months"
+	ExpiresByType font/woff2                    "access plus 4 months"
+	ExpiresByType image/svg+xml                 "access plus 4 months"
+	ExpiresByType application/vnd.ms-fontobject "access plus 1 month"
+	# CSS and JavaScript
+	ExpiresByType text/css                      "access plus 1 year"
+	ExpiresByType application/javascript        "access plus 1 year"
 </IfModule>
-
+# Gzip compression
 <IfModule mod_deflate.c>
+# Active compression
 SetOutputFilter DEFLATE
+# Force deflate for mangled headers
 <IfModule mod_setenvif.c>
 <IfModule mod_headers.c>
 SetEnvIfNoCase ^(Accept-EncodXng|X-cept-Encoding|X{15}|~{15}|-{15})$ ^((gzip|deflate)\s*,?\s*)+|[X~-]{4,13}$ HAVE_Accept-Encoding
 RequestHeader append Accept-Encoding "gzip,deflate" env=HAVE_Accept-Encoding
-SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|rar|zip|exe|flv|mov|wma|mp3|avi|swf|mp?g|mp4|webm|webp|pdf)$ no-gzip dont-vary
+# Don’t compress images and other uncompressible content
+SetEnvIfNoCase Request_URI \
+\.(?:gif|jpe?g|png|rar|zip|exe|flv|mov|wma|mp3|avi|swf|mp?g|mp4|webm|webp|pdf)$ no-gzip dont-vary
 </IfModule>
 </IfModule>
 
+# Compress all output labeled with one of the following MIME-types
 <IfModule mod_filter.c>
-AddOutputFilterByType DEFLATE application/atom+xml application/javascript application/json application/rss+xml application/vnd.ms-fontobject application/x-font-ttf application/xhtml+xml application/xml font/opentype image/svg+xml image/x-icon text/css text/html text/plain text/x-component text/xml
+AddOutputFilterByType DEFLATE application/atom+xml \
+		                          application/javascript \
+		                          application/json \
+		                          application/rss+xml \
+		                          application/vnd.ms-fontobject \
+		                          application/x-font-ttf \
+		                          application/xhtml+xml \
+		                          application/xml \
+		                          font/opentype \
+		                          image/svg+xml \
+		                          image/x-icon \
+		                          text/css \
+		                          text/html \
+		                          text/plain \
+		                          text/x-component \
+		                          text/xml
+</IfModule>
+<IfModule mod_headers.c>
+Header append Vary: Accept-Encoding
+</IfModule>
 </IfModule>
 
-<IfModule mod_headers.c>
-Header append Vary Accept-Encoding
-</IfModule>
-</IfModule>
+
 # END WP Rocket
 
-
-# BEGIN ALLOW SPECIFIC INDEX HTML
+# BEGIN Custom HTML Directory
 <IfModule mod_rewrite.c>
 RewriteEngine On
-
-RewriteRule ^shop/?$ /shop/index.html [L]
-RewriteRule ^wishlist/?$ /wishlist/index.html [L]
-RewriteRule ^pot/?$ /pot/index.html [L]
-RewriteRule ^cup/?$ /cup/index.html [L]
-RewriteRule ^tote-bag/?$ /tote-bag/index.html [L]
-RewriteRule ^coloured-foot-mat/?$ /coloured-foot-mat/index.html [L]
-
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(recrutement|phototeque|mentions-legales|utilisation-des-cookies|plan-de-site|carte-menus-brasserie-strasbourg-lons-39)/$ $1/index.html [L]
 </IfModule>
-# END ALLOW SPECIFIC INDEX HTML
-
+# END Custom HTML Directory
 
 # BEGIN WordPress
+# Les directives (lignes) entre « BEGIN WordPress » et « END WordPress » sont générées
+# dynamiquement, et doivent être modifiées uniquement via les filtres WordPress.
+# Toute modification des directives situées entre ces marqueurs sera surchargée.
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -167,10 +341,3 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.php [L]
 </IfModule>
 # END WordPress
-
-
-# php -- BEGIN cPanel-generated handler, do not edit
-<IfModule mime_module>
-AddHandler application/x-httpd-ea-php84 .php .php8 .phtml
-</IfModule>
-# php -- END cPanel-generated handler
